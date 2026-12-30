@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+*.pcap
+*.pcapng
+*.har
+*.log
+*.zip
+*.pem
+*.key
+secrets.yaml
+.storage/
+kiwibit_recording_cache/

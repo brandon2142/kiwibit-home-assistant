@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Kiwibit",
+        "description": "Use a dedicated secondary Kiwibit account with the camera shared to it. This beta uses the European service.",
+        "data": {"email": "Email", "password": "Password"}
+      },
+      "reauth_confirm": {
+        "title": "Reconnect Kiwibit",
+        "description": "Enter the credentials for the same secondary account. Signing in elsewhere may invalidate the integration session.",
+        "data": {"email": "Email", "password": "Password"}
+      }
+    },
+    "error": {
+      "invalid_auth": "Authentication was rejected.",
+      "cannot_connect": "Could not read the Kiwibit API. Check connectivity and service availability.",
+      "no_devices": "No shared cameras were returned by this account.",
+      "wrong_account": "Use the same email address as the existing integration."
+    },
+    "abort": {"already_configured": "This account is already configured.", "reauth_successful": "Account reconnected."}
+  },
+  "entity": {
+    "sensor": {
+      "battery": {"name": "Battery"},
+      "signal": {"name": "Wi-Fi signal strength"},
+      "stream_protocol": {"name": "Streaming protocol"},
+      "codec": {"name": "Video codec"}
+    },
+    "binary_sensor": {
+      "online": {"name": "Online"},
+      "charging": {"name": "Charging"},
+      "awake": {"name": "Awake"},
+      "can_watch_live": {"name": "Live view permitted"}
+    }
+  }
+}

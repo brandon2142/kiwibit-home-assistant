@@ -1,0 +1,18 @@
+{
+  "domain": "kiwibit",
+  "name": "Kiwibit",
+  "codeowners": [
+    "@brandon2142"
+  ],
+  "config_flow": true,
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "0.3.6",
+  "dependencies": [
+    "http",
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/brandon2142/kiwibit-home-assistant",
+  "issue_tracker": "https://github.com/brandon2142/kiwibit-home-assistant/issues"
+}
