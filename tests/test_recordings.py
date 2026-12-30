@@ -34,6 +34,25 @@ class RecordingsTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(rows[0]["bird"],"Robin")
         self.assertEqual(rows[0]["duration"],19.4)
         self.assertTrue(rows[0]["thumbnail"].endswith("secret=1"))
+    def test_scientific_names_in_existing_captures(self):
+        now = int(time.time())
+        labels = [
+            ("Erithacus rubecula", "Robin"),
+            ("Turdus merula", "Blackbird"),
+            ("Corvus corax", "Raven"),
+            ("  PARUS_MAJOR  ", "Great Tit"),
+            ("Cyanistes   caeruleus", "Blue Tit"),
+            ("Robin", "Robin"),
+            ("Unknown species", "Unknown species"),
+            (None, None),
+        ]
+        events = [{**example(trace=str(i), timestamp=now-i), "birdName": label}
+                  for i, (label, _) in enumerate(labels)]
+        rows = recordings.parse_rows({"list": events}, "mine", now)
+        self.assertEqual([row["bird"] for row in rows], [expected for _, expected in labels])
+        self.assertEqual([row["trace"] for row in rows], [str(i) for i in range(len(labels))])
+        self.assertTrue(all(row["clip"] == example()["videoUrl"] for row in rows))
+
     def test_url_validation(self):
         for u in ("https://kiwibit.com.evil.invalid/x.mp4","https://localhost/x.mp4",
                   "http://api-eu.kiwibit.com/v.mp4","https://u:p@kiwibit.com/v.mp4",

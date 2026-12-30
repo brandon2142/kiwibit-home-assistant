@@ -11,6 +11,7 @@ from homeassistant.components import websocket_api
 from homeassistant.helpers import entity_registry as er
 from .api import ApiError, ExpiredError
 from .const import DOMAIN
+from .bird_names import common_bird_name
 from .recordings_probe import LIST_PATH, DETAIL_PATH
 from .media_relay import KEY as RELAY_KEY, RelayError, media_url, fetch, rewrite_playlist
 from .recording_cache import cache_key
@@ -70,8 +71,7 @@ def parse_rows(data, serial, end):
         if not end - 86400 - 60 <= ts <= end + 60:
             continue
         seen.add(trace)
-        bird = row.get("birdName")
-        bird = bird.strip()[:100] if isinstance(bird, str) and bird.strip() else None
+        bird = common_bird_name(row.get("birdName"))
         duration = number(row.get("period"))
         if duration is not None and not 0 <= duration <= 3600:
             duration = None

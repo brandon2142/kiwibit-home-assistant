@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.8 — Common bird names
+- Translate recognised scientific species labels on the server, including previously recorded captures, so both timeline and playback show readable English names.
+- Preserve unknown or missing identifications rather than guessing a species.
+- Leave recording media, playback preparation and dashboard resources unchanged.
+
 ## 0.3.7 — Integration icon
 - Include original bird-camera icon at normal and high DPI sizes for Home Assistant's local brand images.
 
