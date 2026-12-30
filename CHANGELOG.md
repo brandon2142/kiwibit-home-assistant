@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.7 — Integration icon
+- Include original bird-camera icon at normal and high DPI sizes for Home Assistant's local brand images.
+
 ## 0.3.6 — Marketplace packaging
 - Bundle the live and recordings dashboard modules inside the integration.
 - Serve the two JavaScript modules at stable paths without long-lived browser caching.
